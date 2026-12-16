@@ -1048,6 +1048,16 @@
     }, 0));
 
     const shortcuts = document.getElementById("shortcuts");
+    const shortcutsToggle = document.getElementById("shortcuts-enabled");
+    const shortcutsKey = "radar-shortcuts";
+    try {
+      shortcutsToggle.checked = siteStorage()?.getItem(shortcutsKey) !== "off";
+    } catch (e) { /* keep the default if storage is unavailable */ }
+    shortcutsToggle.addEventListener("change", () => {
+      try {
+        siteStorage()?.setItem(shortcutsKey, shortcutsToggle.checked ? "on" : "off");
+      } catch (e) { /* the current page still respects the checkbox */ }
+    });
     document.getElementById("shortcuts-open").addEventListener("click", () => shortcuts.showModal());
 
     // j / k move by card, so focus on a label or repo link inside a card still counts as that issue.
@@ -1065,6 +1075,8 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
+      // Let the dialog handle Escape and don't send focus outside it.
+      if (shortcuts.open || (!shortcutsToggle.checked && event.key !== "Escape")) return;
       const typing = isTyping(document.activeElement);
 
       if (
