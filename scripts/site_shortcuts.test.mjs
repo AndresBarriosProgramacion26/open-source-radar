@@ -318,3 +318,8 @@ test("the checkbox disables all character shortcuts and remembers the preference
   reloaded.toggle.change();
   assert.equal(loadKeydown(2, storage).press("/").defaultPrevented, true);
 });
+
+test("the shortcut list fades while character shortcuts are off", () => {
+  const css = readFileSync(new URL("../site/assets/style.css", import.meta.url), "utf8");
+  assert.match(css, /\.shortcuts:has\(#shortcuts-enabled:not\(:checked\)\) dl \{ opacity: 0\.55; \}/);
+});

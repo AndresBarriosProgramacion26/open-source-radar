@@ -1081,7 +1081,6 @@
 
       if (
         event.key === "?" &&
-        !shortcuts.open &&
         !typing
       ) {
         event.preventDefault();
@@ -1098,7 +1097,6 @@
 
       if (
         event.key === "j" &&
-        !shortcuts.open &&
         !typing
       ) {
         event.preventDefault();
@@ -1107,7 +1105,6 @@
 
       if (
         event.key === "k" &&
-        !shortcuts.open &&
         !typing
       ) {
         event.preventDefault();
@@ -1116,7 +1113,6 @@
 
       if (
         event.key === "h" &&
-        !shortcuts.open &&
         !typing
       ) {
         // Same as pressing the card's "Hide project" button; skipped when it is hidden (?repo= view).
@@ -1130,7 +1126,6 @@
 
       if (
         event.key === "p" &&
-        !shortcuts.open &&
         !typing
       ) {
         // Same as pressing the card's "Only this project" button; skipped when it is hidden.
@@ -1144,7 +1139,6 @@
 
       if (
         event.key === "s" &&
-        !shortcuts.open &&
         !typing
       ) {
         // Same as pressing the card's "Save" button so aria-pressed and text stay in sync.
@@ -1162,7 +1156,6 @@
 
       if (
         event.key === "r" &&
-        !shortcuts.open &&
         !typing
       ) {
         // Back to the full list in one key: clears every filter, the search and a ?repo= view.
